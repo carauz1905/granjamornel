@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <!-- Permitimos zoom del navegador en móvil -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover" />
   <title>Diagrama (draw.io) – Beacon Solutions</title>
   <meta name="theme-color" content="#0b1220" />
   <style>
@@ -12,14 +13,33 @@
     }
     html,body{height:100%;margin:0}
     body{background:var(--bg-dark)}
+
+    /* Habilitar gestos de pellizco a nivel de página */
+    html, body, .wrap, .frame, .mxgraph {
+      touch-action: pinch-zoom; /* permite pinch-to-zoom del navegador */
+      -ms-touch-action: pinch-zoom;
+    }
+
     .wrap{
-      min-height:100svh; /* corrige 100vh en iOS */
+      min-height:100svh;
       display:grid; place-items:center;
       padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
                max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
       box-sizing:border-box;
       background:var(--bg-dark);
+      gap: 12px;
     }
+    .actions{
+      width:min(1200px, 95vw);
+      display:flex; justify-content:flex-end;
+    }
+    .btn{
+      font:14px system-ui, sans-serif;
+      border:1px solid var(--border-dark);
+      background:var(--panel-dark);
+      padding:8px 12px; border-radius:10px; text-decoration:none; color:#e5e7eb;
+    }
+    .btn:active{ transform: translateY(1px); }
     .frame{
       width:min(1200px, 95vw);
       height:min(80svh, 900px);
@@ -31,18 +51,18 @@
     }
     .mxgraph{width:100%; height:100%; background:transparent;}
 
-    /* Ajustes en pantallas pequeñas */
     @media (max-width: 768px){
       .frame{ width: 100%; height: 78svh; }
+      .actions{ width: 100%; }
     }
     @media (max-width: 420px){
-      .frame{ width: 100%; height: 85svh; } /* usa más alto en móviles muy pequeños */
+      .frame{ width: 100%; height: 85svh; }
     }
 
-    /* Modo claro */
     @media (prefers-color-scheme: light){
       body,.wrap{background:var(--bg-light)}
       .frame{background:var(--panel-light); border-color:var(--border-light)}
+      .btn{background:var(--panel-light); color:#111827; border-color:var(--border-light)}
     }
 
     .note{
@@ -54,8 +74,19 @@
 </head>
 <body>
   <div class="wrap">
+    <!-- Botón alternativo de pantalla completa (mejor pinch en móvil) -->
+    <div class="actions">
+      <a
+        class="btn"
+        target="_blank"
+        rel="noopener"
+        href="https://viewer.diagrams.net/?lightbox=1&nav=1&zoom=1&highlight=%23000ff&url=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D10M6YBkWQt3iQoYEXJzSNmrG9OWrDILdW%26export%3Ddownload">
+        🔍 Abrir en pantalla completa
+      </a>
+    </div>
+
     <div class="frame">
-      <!-- draw.io diagram -->
+      <!-- draw.io embed (dentro de la página; zoom por botones/rueda; ahora también pinch del navegador) -->
       <div
         class="mxgraph"
         data-mxgraph='{
@@ -74,6 +105,6 @@
   <script src="https://viewer.diagrams.net/embed2.js?&fetch=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D10M6YBkWQt3iQoYEXJzSNmrG9OWrDILdW%26export%3Ddownload"></script>
   <noscript>Habilita JavaScript para ver el diagrama.</noscript>
 
-  <div class="note">Tip: pellizca para zoom y arrastra para moverte.</div>
+  <div class="note">Tip: pellizca para zoom (navegador) o usa la lupa (visor) • Arrastra para moverte.</div>
 </body>
 </html>
